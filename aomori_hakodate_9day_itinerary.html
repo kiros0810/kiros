@@ -1,0 +1,2281 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 冬季青森・函館 9日親子雪國之旅 (1/30 - 2/7)</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #1d4ed8;
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--text-main);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Hero Header */
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #0284c7 100%);
+    color: #ffffff;
+    padding: 36px 20px 44px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: "❄ ❅ ❆";
+    position: absolute;
+    right: 24px;
+    top: 18px;
+    font-size: 2.4rem;
+    opacity: 0.18;
+    letter-spacing: 12px;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(4px);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin-bottom: 12px;
+  }
+
+  .hero h1 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+
+  .hero-sub {
+    color: #cbd5e1;
+    font-size: 0.98rem;
+    margin-bottom: 22px;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .summary-card {
+    background: rgba(255, 255, 255, 0.11);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+
+  .summary-card .s-label {
+    font-size: 0.78rem;
+    color: #bae6fd;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .summary-card .s-val {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  /* Sticky Navigation */
+  .sticky-controls {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+
+  .controls-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 10px 16px;
+  }
+
+  .day-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: thin;
+  }
+
+  .day-tab {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    color: var(--text-main);
+    min-width: 86px;
+  }
+
+  .day-tab:hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+  }
+
+  .day-tab.active {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25);
+  }
+
+  .tab-day {
+    font-size: 0.72rem;
+    font-weight: 700;
+    opacity: 0.85;
+  }
+
+  .tab-date {
+    font-size: 0.92rem;
+    font-weight: 800;
+  }
+
+  .tab-region {
+    font-size: 0.72rem;
+    opacity: 0.9;
+    white-space: nowrap;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .filter-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-right: 4px;
+  }
+
+  .f-btn {
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--text-main);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .f-btn:hover {
+    background: #f1f5f9;
+  }
+
+  .f-btn.active {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+  }
+
+  .view-actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  .action-btn {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .action-btn:hover {
+    background: #e2e8f0;
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 980px;
+    margin: 24px auto 60px;
+    padding: 0 16px;
+  }
+
+  .day-section {
+    margin-bottom: 36px;
+    scroll-margin-top: 135px;
+  }
+
+  .day-section.hidden-day {
+    display: none;
+  }
+
+  .day-banner {
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 18px;
+  }
+
+  .banner-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .day-label {
+    display: inline-block;
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-right: 6px;
+  }
+
+  .region-label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .hotel-chip {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #334155;
+    background: #f1f5f9;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .day-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  /* Timeline */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 68px 24px 1fr;
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .timeline-item.filtered-out {
+    display: none;
+  }
+
+  .time-col {
+    text-align: right;
+    padding-top: 14px;
+  }
+
+  .time-pill {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #334155;
+    background: #e2e8f0;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+
+  .marker-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 3.5px solid #2563eb;
+    margin-top: 18px;
+    flex-shrink: 0;
+    z-index: 2;
+  }
+
+  .line {
+    width: 2px;
+    background: #cbd5e1;
+    flex-grow: 1;
+    margin-top: 2px;
+  }
+
+  .timeline-item:last-child .line {
+    background: transparent;
+  }
+
+  .content-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .content-card:hover {
+    box-shadow: var(--shadow-md);
+  }
+
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .item-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .badge-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .detail-list {
+    list-style: none;
+    padding-left: 0;
+    font-size: 0.92rem;
+    color: #334155;
+  }
+
+  .detail-list li {
+    position: relative;
+    padding-left: 14px;
+    margin-top: 4px;
+  }
+
+  .detail-list li::before {
+    content: "•";
+    position: absolute;
+    left: 2px;
+    color: #94a3b8;
+    font-weight: bold;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 24px 16px 40px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 600px) {
+    .hero h1 {
+      font-size: 1.45rem;
+    }
+    .timeline-item {
+      grid-template-columns: 54px 18px 1fr;
+      gap: 4px;
+    }
+    .time-pill {
+      font-size: 0.76rem;
+      padding: 2px 5px;
+    }
+    .content-card {
+      padding: 12px;
+    }
+  }
+
+  @media print {
+    .sticky-controls, .view-actions {
+      display: none !important;
+    }
+    .day-section {
+      display: block !important;
+      page-break-inside: avoid;
+    }
+    .timeline-item {
+      display: grid !important;
+      page-break-inside: avoid;
+    }
+    body {
+      background: #ffffff;
+    }
+    .content-card, .day-banner {
+      box-shadow: none;
+      border: 1px solid #cbd5e1;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">WINTER FAMILY TRIP · 2大2小（10歲 ＆ 6歲）</div>
+    <h1>2027 冬季青森・函館 9日雪國親子之旅</h1>
+    <p class="hero-sub">2027/01/30 (六) — 2027/02/07 (日)｜星宇航空函館進出・新幹線跨海・樹冰與雪景全攻略</p>
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="s-label">✈️ 航班與機場停車</div>
+        <div class="s-val">星宇 JX860 去 12:00 / 回晚班機｜桃機 T2 P4 停車場</div>
+      </div>
+      <div class="summary-card">
+        <div class="s-label">🏨 全程住宿飯店</div>
+        <div class="s-val">1/30 MYSTAYS 函館站前 → 1/31-2/4 Richmond 青森 → 2/4-2/7 東急 STAY 函館</div>
+      </div>
+      <div class="summary-card">
+        <div class="s-label">❄️ 必玩冬季亮點</div>
+        <div class="s-val">八甲田山樹冰、弘前城雪景、大沼結冰湖雪上樂園、函館山夜景</div>
+      </div>
+      <div class="summary-card">
+        <div class="s-label">🦀 必吃在地美食</div>
+        <div class="s-val">古川市場海鮮丼、函館朝市釣烏賊、根室花丸壽司、弘前蘋果派</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="sticky-controls">
+  <div class="controls-inner">
+    <div class="day-tabs" id="dayTabs">
+      <button class="day-tab active" data-target="all" onclick="selectDay('all', this)">
+        <span class="tab-day">ALL</span>
+        <span class="tab-date">全部 9 天</span>
+        <span class="tab-region">完整總覽</span>
+      </button>
+      
+        <button class="day-tab active" data-target="day-1" onclick="selectDay('day-1', this)">
+            <span class="tab-day">Day 1</span>
+            <span class="tab-date">1/30 (六)</span>
+            <span class="tab-region">出發・函館</span>
+        </button>
+    
+        <button class="day-tab " data-target="day-2" onclick="selectDay('day-2', this)">
+            <span class="tab-day">Day 2</span>
+            <span class="tab-date">1/31 (日)</span>
+            <span class="tab-region">函館 → 青森</span>
+        </button>
+    
+        <button class="day-tab " data-target="day-3" onclick="selectDay('day-3', this)">
+            <span class="tab-day">Day 3</span>
+            <span class="tab-date">2/1 (一)</span>
+            <span class="tab-region">青森市郊</span>
+        </button>
+    
+        <button class="day-tab " data-target="day-4" onclick="selectDay('day-4', this)">
+            <span class="tab-day">Day 4</span>
+            <span class="tab-date">2/2 (二)</span>
+            <span class="tab-region">弘前・青森</span>
+        </button>
+    
+        <button class="day-tab " data-target="day-5" onclick="selectDay('day-5', this)">
+            <span class="tab-day">Day 5</span>
+            <span class="tab-date">2/3 (三)</span>
+            <span class="tab-region">青森市區散步</span>
+        </button>
+    
+        <button class="day-tab " data-target="day-6" onclick="selectDay('day-6', this)">
+            <span class="tab-day">Day 6</span>
+            <span class="tab-date">2/4 (四)</span>
+            <span class="tab-region">青森 → 函館</span>
+        </button>
+    
+        <button class="day-tab " data-target="day-7" onclick="selectDay('day-7', this)">
+            <span class="tab-day">Day 7</span>
+            <span class="tab-date">2/5 (五)</span>
+            <span class="tab-region">函館市區經典</span>
+        </button>
+    
+        <button class="day-tab " data-target="day-8" onclick="selectDay('day-8', this)">
+            <span class="tab-day">Day 8</span>
+            <span class="tab-date">2/6 (六)</span>
+            <span class="tab-region">大沼公園・函館</span>
+        </button>
+    
+        <button class="day-tab " data-target="day-9" onclick="selectDay('day-9', this)">
+            <span class="tab-day">Day 9</span>
+            <span class="tab-date">2/7 (日)</span>
+            <span class="tab-region">函館 → 返家</span>
+        </button>
+    
+    </div>
+    <div class="filter-bar">
+      <div class="filter-pills">
+        <span class="filter-label">篩選重點：</span>
+        <button class="f-btn active" onclick="filterTag('ALL', this)">全部顯示</button>
+        <button class="f-btn" onclick="filterTag('親子', this)">🧸 親子放電</button>
+        <button class="f-btn" onclick="filterTag('美食', this)">🍜 美食餐廳</button>
+        <button class="f-btn" onclick="filterTag('交通', this)">🚄 交通接駁</button>
+        <button class="f-btn" onclick="filterTag('採買', this)">🛍️ 超市採買</button>
+        <button class="f-btn" onclick="filterTag('提醒', this)">⚠️ 重要提醒</button>
+      </div>
+      <div class="view-actions">
+        <button class="action-btn" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="container">
+  
+        <section id="day-1" class="day-section">
+            <div class="day-banner" style="border-left: 6px solid #2563eb;">
+                <div class="banner-top">
+                    <div>
+                        <span class="day-label" style="background:#2563eb;">Day 1 · 1/30 (六)</span>
+                        <span class="region-label">出發・函館</span>
+                    </div>
+                    <div class="hotel-chip">🏨 MYSTAYS 函館站前酒店（原 Flex Stay Inn）</div>
+                </div>
+                <h2 class="day-title">飛往雪國函館・站前採買</h2>
+            </div>
+            <div class="timeline">
+                
+            <div class="timeline-item" data-tags="航班 JX860,交通">
+                <div class="time-col">
+                    <span class="time-pill">07:00</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#2563eb;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">臺灣桃園國際機場（第一航廈）</h3>
+                        <div class="badge-group"><span class="badge" style="background:#dbeafe;color:#1d4ed8;" data-tag="航班 JX860">航班 JX860</span><span class="badge" style="background:#e0f2fe;color:#0369a1;" data-tag="交通">交通</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>航班資訊：</strong>星宇航空 JX860（TPE 12:00 → HKD 16:30）</li><li><strong>機場停車：</strong>第二航廈地下室 P4（B1 / B2），報到櫃台預計為 5 或 6 號</li><li><strong>大園備用停車：</strong>桃園市大園區中正東路 437-1 號</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="入境">
+                <div class="time-col">
+                    <span class="time-pill">16:30</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#2563eb;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">抵達函館機場</h3>
+                        <div class="badge-group"><span class="badge" style="background:#f1f5f9;color:#334155;" data-tag="入境">入境</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>辦理入境手續與領取行李</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="住宿,交通">
+                <div class="time-col">
+                    <span class="time-pill">17:50</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#2563eb;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">MYSTAYS 函館站前酒店（原 Flex Stay Inn）</h3>
+                        <div class="badge-group"><span class="badge" style="background:#e0e7ff;color:#4338ca;" data-tag="住宿">住宿</span><span class="badge" style="background:#e0f2fe;color:#0369a1;" data-tag="交通">交通</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>機場接駁巴士（帝產巴士）：</strong>車程約 25 分鐘。往國內線航廈方向走出 1 樓大門至「3 號乘車處」，前門下車付款（成人 ¥700／兒童 ¥350），<strong>建議準備現金</strong>（ICOCA 無法使用）</li><li><strong>步行轉乘：</strong>抵達函館站後步行約 3 分鐘即達飯店；可依現場狀況先於站內紫黑色機台購買隔日新幹線車票</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="採買">
+                <div class="time-col">
+                    <span class="time-pill">18:30</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#2563eb;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">MaxValu 若松店</h3>
+                        <div class="badge-group"><span class="badge" style="background:#fef3c7;color:#b45309;" data-tag="採買">採買</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>位於飯店後方，步行約 5 分鐘，採買晚餐、飲料與零食</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="住宿">
+                <div class="time-col">
+                    <span class="time-pill">19:30</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#2563eb;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">返回飯店休息</h3>
+                        <div class="badge-group"><span class="badge" style="background:#e0e7ff;color:#4338ca;" data-tag="住宿">住宿</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>步行約 5 分鐘返回飯店整理行李與休息</li>
+                    </ul>
+                </div>
+            </div>
+        
+            </div>
+        </section>
+    
+        <section id="day-2" class="day-section">
+            <div class="day-banner" style="border-left: 6px solid #0284c7;">
+                <div class="banner-top">
+                    <div>
+                        <span class="day-label" style="background:#0284c7;">Day 2 · 1/31 (日)</span>
+                        <span class="region-label">函館 → 青森</span>
+                    </div>
+                    <div class="hotel-chip">🏨 Richmond Hotel 青森</div>
+                </div>
+                <h2 class="day-title">函館朝市・跨海新幹線前進青森</h2>
+            </div>
+            <div class="timeline">
+                
+            <div class="timeline-item" data-tags="出發">
+                <div class="time-col">
+                    <span class="time-pill">07:00</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0284c7;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">飯店出發</h3>
+                        <div class="badge-group"><span class="badge" style="background:#f1f5f9;color:#334155;" data-tag="出發">出發</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>退房並寄放或攜帶行李出發</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="美食">
+                <div class="time-col">
+                    <span class="time-pill">07:40</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0284c7;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">函館朝市</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ffedd5;color:#c2410c;" data-tag="美食">美食</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>交通：</strong>步行約 6 分鐘</li><li><strong>備案：</strong>幸運小丑漢堡（函館站前店）</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="交通">
+                <div class="time-col">
+                    <span class="time-pill">09:30</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0284c7;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">返回飯店取行李</h3>
+                        <div class="badge-group"><span class="badge" style="background:#e0f2fe;color:#0369a1;" data-tag="交通">交通</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>步行約 6 分鐘回飯店領取行李</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="交通">
+                <div class="time-col">
+                    <span class="time-pill">10:10</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0284c7;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">JR 函館車站</h3>
+                        <div class="badge-group"><span class="badge" style="background:#e0f2fe;color:#0369a1;" data-tag="交通">交通</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>步行約 3 分鐘前往車站搭車</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="交通,提醒">
+                <div class="time-col">
+                    <span class="time-pill">10:43</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0284c7;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">JR 新函館北斗站</h3>
+                        <div class="badge-group"><span class="badge" style="background:#e0f2fe;color:#0369a1;" data-tag="交通">交通</span><span class="badge" style="background:#fee2e2;color:#b91c1c;" data-tag="提醒">提醒</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>接駁電車：</strong>車程約 22 分鐘，票價約 ¥470</li><li><strong>劃位提醒：</strong>於綠色窗口或網路劃位取得新幹線指定席車票，<strong>建議選擇車廂最後一排座位</strong>（方便放置大件行李）</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="交通,美食">
+                <div class="time-col">
+                    <span class="time-pill">11:50</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0284c7;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">抵達新青森車站</h3>
+                        <div class="badge-group"><span class="badge" style="background:#e0f2fe;color:#0369a1;" data-tag="交通">交通</span><span class="badge" style="background:#ffedd5;color:#c2410c;" data-tag="美食">美食</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>北海道新幹線：</strong>車程約 1 小時，票價約 ¥7,850</li><li><strong>午餐彈性安排：</strong>視現場時間與孩子狀況決定是否在站內先用餐</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="住宿,交通">
+                <div class="time-col">
+                    <span class="time-pill">13:30</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0284c7;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">Richmond Hotel 青森</h3>
+                        <div class="badge-group"><span class="badge" style="background:#e0e7ff;color:#4338ca;" data-tag="住宿">住宿</span><span class="badge" style="background:#e0f2fe;color:#0369a1;" data-tag="交通">交通</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>首選交通：</strong>搭乘計程車直達飯店</li><li><strong>巴士備案：</strong>新青森站「南口」1 號乘車處，搭乘「C 造道・八重田線」、「K 觀光通線」或「E 東繞道線」，於「市役所前」站下車</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="景點,親子">
+                <div class="time-col">
+                    <span class="time-pill">14:15</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0284c7;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">廣田神社</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ccfbf1;color:#0f766e;" data-tag="景點">景點</span><span class="badge" style="background:#fce7f3;color:#be185d;" data-tag="親子">親子</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>交通：</strong>飯店旁步行約 3–5 分鐘</li><li><strong>注意事項：</strong>社務所營業至 16:30（2/3 週三休務，週日順路參拜最適合）</li><li><strong>亮點：</strong>漂浮紅綠蘋果手水舍、祈求蘋果御守、體驗蘋果水占卜</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="逛街,採買">
+                <div class="time-col">
+                    <span class="time-pill">15:00</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0284c7;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">新町通商店街 ＆ Celest 超市</h3>
+                        <div class="badge-group"><span class="badge" style="background:#f3e8ff;color:#7e22ce;" data-tag="逛街">逛街</span><span class="badge" style="background:#fef3c7;color:#b45309;" data-tag="採買">採買</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>交通：</strong>步行約 5–8 分鐘（有騎樓遮雪好逛）</li><li><strong>推薦採買：</strong>新町通老字號伴手禮店、藥妝店；Celest 超市（THREE ANNEX 1F，10:00–20:00）採買新鮮青森蘋果、睡魔蘋果汁與點心</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="美食,採買">
+                <div class="time-col">
+                    <span class="time-pill">17:00</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0284c7;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">青森站大樓 LOVINA</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ffedd5;color:#c2410c;" data-tag="美食">美食</span><span class="badge" style="background:#fef3c7;color:#b45309;" data-tag="採買">採買</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>交通：</strong>步行約 8 分鐘</li><li><strong>美食推薦：</strong>1. うまい鮨勘 ゆとろぎ（&LOVINA 1F）｜2. 龍麵（&LOVINA 1F）｜3. LOVINA 1 樓生鮮超市</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="住宿,提醒">
+                <div class="time-col">
+                    <span class="time-pill">19:00</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0284c7;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">返回 Richmond 飯店</h3>
+                        <div class="badge-group"><span class="badge" style="background:#e0e7ff;color:#4338ca;" data-tag="住宿">住宿</span><span class="badge" style="background:#fee2e2;color:#b91c1c;" data-tag="提醒">提醒</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>明日天氣確認：</strong>確認八甲田山纜車是否正常行駛；若未行駛，則與隔日（2/2 弘前行程）互換</li>
+                    </ul>
+                </div>
+            </div>
+        
+            </div>
+        </section>
+    
+        <section id="day-3" class="day-section">
+            <div class="day-banner" style="border-left: 6px solid #0d9488;">
+                <div class="banner-top">
+                    <div>
+                        <span class="day-label" style="background:#0d9488;">Day 3 · 2/1 (一)</span>
+                        <span class="region-label">青森市郊</span>
+                    </div>
+                    <div class="hotel-chip">🏨 Richmond Hotel 青森</div>
+                </div>
+                <h2 class="day-title">八甲田山樹冰奇景・青森縣立美術館</h2>
+            </div>
+            <div class="timeline">
+                
+            <div class="timeline-item" data-tags="出發">
+                <div class="time-col">
+                    <span class="time-pill">07:00</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0d9488;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">飯店晨間準備</h3>
+                        <div class="badge-group"><span class="badge" style="background:#f1f5f9;color:#334155;" data-tag="出發">出發</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>約 08:00–08:30 出發，全副武裝保暖衣物</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="景點,交通">
+                <div class="time-col">
+                    <span class="time-pill">09:15</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0d9488;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">八甲田山樹冰（八甲田纜車）</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ccfbf1;color:#0f766e;" data-tag="景點">景點</span><span class="badge" style="background:#e0f2fe;color:#0369a1;" data-tag="交通">交通</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>交通首選：</strong>請飯店協助預約計程車包車（回程直接送至青森縣立美術館），預估車資 ¥21,000–¥22,440</li><li><strong>交通備案：</strong>巴士（去程需預約座位，回程可不預約）</li><li><strong>票價與時間：</strong>現場購票成人 ¥2,500／兒童 ¥700；預計 11:30–12:00 離開下山</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="景點,美食">
+                <div class="time-col">
+                    <span class="time-pill">12:30</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0d9488;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">青森縣立美術館</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ccfbf1;color:#0f766e;" data-tag="景點">景點</span><span class="badge" style="background:#ffedd5;color:#c2410c;" data-tag="美食">美食</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>交通：</strong>搭乘計程車抵達</li><li><strong>館內美食「四隻貓（Los Cuatro Gatos）」：</strong>青森縣產牛蘋果咖哩飯、阿部雞蘋果咖哩飯</li><li><strong>必看藝術：</strong>1. 奈良美智《青森犬》｜2. 奈良美智《八角堂》與《森之子》｜3. 夏卡爾《阿雷可大廳》｜4. 奈良美智展室與「小木屋」</li><li><strong>順遊備案：</strong>三內丸山遺跡（時間充裕可前往，步行約 10 分鐘）</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="逛街,親子">
+                <div class="time-col">
+                    <span class="time-pill">16:00</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0d9488;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">濱田大型商場區</h3>
+                        <div class="badge-group"><span class="badge" style="background:#f3e8ff;color:#7e22ce;" data-tag="逛街">逛街</span><span class="badge" style="background:#fce7f3;color:#be185d;" data-tag="親子">親子</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>交通：</strong>使用美術館出口旁的免費直通計程車電話叫車</li><li><strong>商場品牌：</strong>UNIQLO、GU、唐吉訶德、大創 DAISO ＆ 大型遊戲中心，對面還有 Lopia 超市與藥妝店</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="住宿,交通">
+                <div class="time-col">
+                    <span class="time-pill">20:00</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0d9488;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">返回 Richmond 飯店</h3>
+                        <div class="badge-group"><span class="badge" style="background:#e0e7ff;color:#4338ca;" data-tag="住宿">住宿</span><span class="badge" style="background:#e0f2fe;color:#0369a1;" data-tag="交通">交通</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>搭乘計程車返回飯店休息</li>
+                    </ul>
+                </div>
+            </div>
+        
+            </div>
+        </section>
+    
+        <section id="day-4" class="day-section">
+            <div class="day-banner" style="border-left: 6px solid #e11d48;">
+                <div class="banner-top">
+                    <div>
+                        <span class="day-label" style="background:#e11d48;">Day 4 · 2/2 (二)</span>
+                        <span class="region-label">弘前・青森</span>
+                    </div>
+                    <div class="hotel-chip">🏨 Richmond Hotel 青森</div>
+                </div>
+                <h2 class="day-title">津輕藩睡魔村・雪化粧弘前城與蘋果派</h2>
+            </div>
+            <div class="timeline">
+                
+            <div class="timeline-item" data-tags="出發">
+                <div class="time-col">
+                    <span class="time-pill">07:00</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#e11d48;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">飯店晨間準備</h3>
+                        <div class="badge-group"><span class="badge" style="background:#f1f5f9;color:#334155;" data-tag="出發">出發</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>約 08:00 出發</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="交通">
+                <div class="time-col">
+                    <span class="time-pill">08:35</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#e11d48;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">JR 青森站</h3>
+                        <div class="badge-group"><span class="badge" style="background:#e0f2fe;color:#0369a1;" data-tag="交通">交通</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>搭乘計程車或步行約 15 分鐘前往車站</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="交通">
+                <div class="time-col">
+                    <span class="time-pill">09:45</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#e11d48;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">JR 弘前站</h3>
+                        <div class="badge-group"><span class="badge" style="background:#e0f2fe;color:#0369a1;" data-tag="交通">交通</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>搭乘 JR 奧羽本線普通／快速列車直達弘前站（車程約 45 分鐘；成人 ¥720、兒童 ¥360）</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="景點,親子">
+                <div class="time-col">
+                    <span class="time-pill">10:05</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#e11d48;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">津輕藩睡魔村</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ccfbf1;color:#0f766e;" data-tag="景點">景點</span><span class="badge" style="background:#fce7f3;color:#be185d;" data-tag="親子">親子</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>交通：</strong>計程車直達</li><li><strong>體驗亮點：</strong>溫暖室內參觀大型扇形睡魔燈籠、體驗敲打睡魔祭大鼓、欣賞現場津輕三味線演奏，並可視時間讓孩子彩繪迷你金魚睡魔（門票約成人 ¥550–¥600、小學生 ¥200–¥300）</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="景點">
+                <div class="time-col">
+                    <span class="time-pill">11:30</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#e11d48;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">弘前城 ＆ 弘前公園</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ccfbf1;color:#0f766e;" data-tag="景點">景點</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>從睡魔村步行約 2–5 分鐘由北門「龜甲門」入園。冬季本丸區域免費開放，一路向南散步經北之郭、本丸，在展望台拍攝白雪覆蓋的弘前城天守閣與岩木山同框美景，最後從南側「追手門」出園</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="美食,提醒">
+                <div class="time-col">
+                    <span class="time-pill">12:30</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#e11d48;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">大正浪漫喫茶室</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ffedd5;color:#c2410c;" data-tag="美食">美食</span><span class="badge" style="background:#fee2e2;color:#b91c1c;" data-tag="提醒">提醒</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>位置與餐點：</strong>追手門過馬路即達藤田紀念庭園洋館一樓。進屋暖身享用蘋果牛肉咖哩、義大利麵等正餐，再點 2–3 款不同店家的弘前蘋果派全家分食</li><li><strong>排隊提醒：</strong>午間尖峰內用限時 60 分鐘，<strong>建議前一天請飯店協助電話訂位</strong>，或抵達時先在入口平板抽號碼牌</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="景點">
+                <div class="time-col">
+                    <span class="time-pill">13:50</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#e11d48;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">藤田紀念庭園</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ccfbf1;color:#0f766e;" data-tag="景點">景點</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>飯後順道參觀同棟大正洋館與旁邊展示津輕傳統工藝的「匠館」，再到高台部庭園展望台眺望雪景，冬季期間免費入園</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="交通">
+                <div class="time-col">
+                    <span class="time-pill">14:30</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#e11d48;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">返回 JR 弘前站 → JR 青森站</h3>
+                        <div class="badge-group"><span class="badge" style="background:#e0f2fe;color:#0369a1;" data-tag="交通">交通</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>方案 1（計程車）：</strong>請洋館櫃檯叫車直達弘前站（車程約 10 分鐘，車資約 ¥1,200）</li><li><strong>方案 2（循環巴士）：</strong>步行 3 分鐘至「市役所前公園入口」搭土手町循環巴士（單程 ¥100）回弘前站，再轉乘 JR 奧羽本線回青森站</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="美食,採買">
+                <div class="time-col">
+                    <span class="time-pill">15:45</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#e11d48;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">青森站大樓 &amp;LOVINA 採買與晚餐</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ffedd5;color:#c2410c;" data-tag="美食">美食</span><span class="badge" style="background:#fef3c7;color:#b45309;" data-tag="採買">採買</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>逛街策略：</strong>趁 1–3 樓人潮較少時先採買蘋果點心與伴手禮，17:00–17:30 直接到 1 樓用餐避開排隊人潮</li><li><strong>首選｜うまい鮨勘 ゆとろぎ：</strong>有半個室與兒童椅，平板點餐軌道直送壽司與茶碗蒸（人均約 ¥2,000–¥3,500）</li><li><strong>備選｜青森食堂：</strong>提供津輕拉麵、扇貝套餐與懷舊布丁（人均約 ¥1,000–¥2,000）</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="住宿,交通">
+                <div class="time-col">
+                    <span class="time-pill">19:30</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#e11d48;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">返回 Richmond 飯店</h3>
+                        <div class="badge-group"><span class="badge" style="background:#e0e7ff;color:#4338ca;" data-tag="住宿">住宿</span><span class="badge" style="background:#e0f2fe;color:#0369a1;" data-tag="交通">交通</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>步行或搭乘計程車返回飯店</li>
+                    </ul>
+                </div>
+            </div>
+        
+            </div>
+        </section>
+    
+        <section id="day-5" class="day-section">
+            <div class="day-banner" style="border-left: 6px solid #7c3aed;">
+                <div class="banner-top">
+                    <div>
+                        <span class="day-label" style="background:#7c3aed;">Day 5 · 2/3 (三)</span>
+                        <span class="region-label">青森市區散步</span>
+                    </div>
+                    <div class="hotel-chip">🏨 Richmond Hotel 青森</div>
+                </div>
+                <h2 class="day-title">古川市場海鮮丼・海灣渡輪與睡魔文化巡禮</h2>
+            </div>
+            <div class="timeline">
+                
+            <div class="timeline-item" data-tags="出發">
+                <div class="time-col">
+                    <span class="time-pill">07:00</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#7c3aed;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">飯店晨間準備</h3>
+                        <div class="badge-group"><span class="badge" style="background:#f1f5f9;color:#334155;" data-tag="出發">出發</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>約 08:30 出發，今日為輕鬆步行日</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="景點,親子">
+                <div class="time-col">
+                    <span class="time-pill">09:00</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#7c3aed;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">青森公園</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ccfbf1;color:#0f766e;" data-tag="景點">景點</span><span class="badge" style="background:#fce7f3;color:#be185d;" data-tag="親子">親子</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>步行約 3–5 分鐘，讓孩子在雪地散步玩雪</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="景點">
+                <div class="time-col">
+                    <span class="time-pill">10:00</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#7c3aed;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">善知鳥神社</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ccfbf1;color:#0f766e;" data-tag="景點">景點</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>步行約 8–10 分鐘參拜青森市發祥地神社</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="美食,親子">
+                <div class="time-col">
+                    <span class="time-pill">10:30</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#7c3aed;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">古川市場（のっけ丼）</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ffedd5;color:#c2410c;" data-tag="美食">美食</span><span class="badge" style="background:#fce7f3;color:#be185d;" data-tag="親子">親子</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>步行約 8–10 分鐘。11:00 尖峰前用餐券換白飯，帶孩子挑選喜愛的海鮮或玉子燒、炸物等熟食配料，進暖氣區坐著享用</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="景點">
+                <div class="time-col">
+                    <span class="time-pill">12:30</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#7c3aed;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">青森站前沙灘</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ccfbf1;color:#0f766e;" data-tag="景點">景點</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>步行約 7–8 分鐘，與雪白沙灘及黃色「AOMORI」立體地標合照</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="景點,親子">
+                <div class="time-col">
+                    <span class="time-pill">13:30</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#7c3aed;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">青函聯絡船八甲田丸</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ccfbf1;color:#0f766e;" data-tag="景點">景點</span><span class="badge" style="background:#fce7f3;color:#be185d;" data-tag="親子">親子</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>交通：</strong>步行約 3–5 分鐘</li><li><strong>參觀亮點：</strong>週三正常開館（09:00–17:00，最後入館 16:30）。登上退役渡輪探險船艙與船底的真實火車車廂（成人 ¥510、小學生 ¥110）</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="景點,親子">
+                <div class="time-col">
+                    <span class="time-pill">15:00</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#7c3aed;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">睡魔之家 WA RASSE</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ccfbf1;color:#0f766e;" data-tag="景點">景點</span><span class="badge" style="background:#fce7f3;color:#be185d;" data-tag="親子">親子</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>交通：</strong>步行約 1–2 分鐘</li><li><strong>參觀亮點：</strong>週三正常開館（09:00–18:00；成人 ¥620、中小學生 ¥260）。欣賞巨大立體睡魔山車，剛好銜接 <strong>15:10 現場祭典太鼓與「跳人」舞蹈互動體驗</strong></li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="逛街,美食">
+                <div class="time-col">
+                    <span class="time-pill">15:45</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#7c3aed;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">A-FACTORY</h3>
+                        <div class="badge-group"><span class="badge" style="background:#f3e8ff;color:#7e22ce;" data-tag="逛街">逛街</span><span class="badge" style="background:#ffedd5;color:#c2410c;" data-tag="美食">美食</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>步行約 1–2 分鐘，品嚐蘋果西打酒、蘋果派與挑選精緻伴手禮</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="景點">
+                <div class="time-col">
+                    <span class="time-pill">16:30</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#7c3aed;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">青森縣觀光物產館 ASPAM</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ccfbf1;color:#0f766e;" data-tag="景點">景點</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>步行約 6 分鐘。館內營業至 18:00，13 樓展望台至 19:00；傍晚登上 13 樓展望台（成人 ¥400、小學生 ¥200）欣賞陸奧灣黃昏雪景</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="採買">
+                <div class="time-col">
+                    <span class="time-pill">18:00</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#7c3aed;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">Celest 超市</h3>
+                        <div class="badge-group"><span class="badge" style="background:#fef3c7;color:#b45309;" data-tag="採買">採買</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>步行約 6 分鐘（營業 10:00–20:00），採買今晚晚餐與點心</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="住宿,提醒">
+                <div class="time-col">
+                    <span class="time-pill">19:00</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#7c3aed;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">返回 Richmond 飯店</h3>
+                        <div class="badge-group"><span class="badge" style="background:#e0e7ff;color:#4338ca;" data-tag="住宿">住宿</span><span class="badge" style="background:#fee2e2;color:#b91c1c;" data-tag="提醒">提醒</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>步行約 7 分鐘返回飯店，整理行李準備隔日退房</li>
+                    </ul>
+                </div>
+            </div>
+        
+            </div>
+        </section>
+    
+        <section id="day-6" class="day-section">
+            <div class="day-banner" style="border-left: 6px solid #2563eb;">
+                <div class="banner-top">
+                    <div>
+                        <span class="day-label" style="background:#2563eb;">Day 6 · 2/4 (四)</span>
+                        <span class="region-label">青森 → 函館</span>
+                    </div>
+                    <div class="hotel-chip">🏨 東急 STAY 函館朝市 燈之湯</div>
+                </div>
+                <h2 class="day-title">重返函館・金森紅磚倉庫與百萬夜景</h2>
+            </div>
+            <div class="timeline">
+                
+            <div class="timeline-item" data-tags="出發">
+                <div class="time-col">
+                    <span class="time-pill">07:00</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#2563eb;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">飯店退房準備</h3>
+                        <div class="badge-group"><span class="badge" style="background:#f1f5f9;color:#334155;" data-tag="出發">出發</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>約 08:30 退房出發</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="交通">
+                <div class="time-col">
+                    <span class="time-pill">09:15</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#2563eb;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">抵達新青森站</h3>
+                        <div class="badge-group"><span class="badge" style="background:#e0f2fe;color:#0369a1;" data-tag="交通">交通</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>帶著大件行李與兩位小孩，直接請飯店櫃檯叫計程車前往「新青森站」（車程約 15–20 分鐘，車資約 ¥2,000–¥2,500）</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="交通">
+                <div class="time-col">
+                    <span class="time-pill">11:30</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#2563eb;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">抵達 JR 函館站</h3>
+                        <div class="badge-group"><span class="badge" style="background:#e0f2fe;color:#0369a1;" data-tag="交通">交通</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>搭乘北海道新幹線「隼號（Hayabusa）」至新函館北斗站（車程約 56–60 分鐘，全車指定席需先劃位；車廂暖氣足可讓孩子吃點心休息），依指標轉乘「函館 Liner」接駁電車至 JR 函館站（車程約 15–20 分鐘）</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="住宿">
+                <div class="time-col">
+                    <span class="time-pill">12:00</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#2563eb;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">東急 STAY 函館朝市 燈之湯</h3>
+                        <div class="badge-group"><span class="badge" style="background:#e0e7ff;color:#4338ca;" data-tag="住宿">住宿</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>步行約 4 分鐘抵達飯店寄放行李</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="美食">
+                <div class="time-col">
+                    <span class="time-pill">12:10</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#2563eb;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">幸運小丑漢堡 瑪麗娜末廣店</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ffedd5;color:#c2410c;" data-tag="美食">美食</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>步行約 15 分鐘享用人氣中華雞腿堡與起司薯條</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="逛街,親子">
+                <div class="time-col">
+                    <span class="time-pill">13:30</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#2563eb;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">金森紅磚倉庫 ＆ 函館音樂盒堂</h3>
+                        <div class="badge-group"><span class="badge" style="background:#f3e8ff;color:#7e22ce;" data-tag="逛街">逛街</span><span class="badge" style="background:#fce7f3;color:#be185d;" data-tag="親子">親子</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>位置與體驗：</strong>就在幸運小丑漢堡正對面（營業 09:30/10:00–19:00）。先逛紅磚倉庫群（金森洋物館內有免費積木遊戲區適合小孩放電，還能買 Pastry Snaffle's 輕乳酪蛋糕）</li><li><strong>音樂盒體驗：</strong>順路走進相鄰的函館音樂盒堂（BAY 函館 2 號館）與函館明治館挑選造型音樂盒，若趕上 14:00 還能聆聽明治館大廳古董大型音樂盒演奏</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="景點">
+                <div class="time-col">
+                    <span class="time-pill">14:20</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#2563eb;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">八幡坂</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ccfbf1;color:#0f766e;" data-tag="景點">景點</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>步行約 6–8 分鐘，拍攝筆直通往港口的經典雪景坡道</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="景點">
+                <div class="time-col">
+                    <span class="time-pill">14:40</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#2563eb;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">元町公園</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ccfbf1;color:#0f766e;" data-tag="景點">景點</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>步行約 4 分鐘散步前往纜車山麓站</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="景點,提醒">
+                <div class="time-col">
+                    <span class="time-pill">15:40</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#2563eb;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">函館山山頂展望台</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ccfbf1;color:#0f766e;" data-tag="景點">景點</span><span class="badge" style="background:#fee2e2;color:#b91c1c;" data-tag="提醒">提醒</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>交通與黃金時段：</strong>步行約 5–7 分鐘至纜車站，建議 16:10 前上山（纜車約 3 分鐘）。2 月初約 16:50 日落，<strong>17:15 左右城市燈火全亮、天空呈深藍色時最美</strong></li><li><strong>保暖與下山策略：</strong>山頂風極大且氣溫低，拍完照可進室內展望台吹暖氣；約 17:30–17:45 排隊搭纜車下山，避開 18:30 後的晚餐下山尖峰</li><li><strong>票價資訊：</strong>成人來回 ¥1,800、小學生來回 ¥900；學齡前兒童（如 6 歲尚未入小學）每位成人可免費帶 1 名</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="美食,交通">
+                <div class="time-col">
+                    <span class="time-pill">17:40</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#2563eb;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">根室花丸 Kiralis 函館店</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ffedd5;color:#c2410c;" data-tag="美食">美食</span><span class="badge" style="background:#e0f2fe;color:#0369a1;" data-tag="交通">交通</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>交通：</strong>走出山麓站大門即有排班計程車招呼站（尖峰可用 APP 叫車），車資約 ¥1,000–¥1,200</li><li><strong>候位與必點：</strong>不能事先訂位，現場抽號碼牌後可用手機掃 QR Code 查叫號進度（等候時可逛 1 樓或周邊藥妝店吹暖氣）。必點二層干貝、炙燒鮭魚、蟹肉焗烤與花咲蟹鐵砲汁</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="住宿">
+                <div class="time-col">
+                    <span class="time-pill">19:40</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#2563eb;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">返回東急 STAY 函館朝市 燈之湯</h3>
+                        <div class="badge-group"><span class="badge" style="background:#e0e7ff;color:#4338ca;" data-tag="住宿">住宿</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>步行約 4–5 分鐘回飯店，<strong>頂樓可泡溫泉</strong>舒緩疲勞</li>
+                    </ul>
+                </div>
+            </div>
+        
+            </div>
+        </section>
+    
+        <section id="day-7" class="day-section">
+            <div class="day-banner" style="border-left: 6px solid #0284c7;">
+                <div class="banner-top">
+                    <div>
+                        <span class="day-label" style="background:#0284c7;">Day 7 · 2/5 (五)</span>
+                        <span class="region-label">函館市區經典</span>
+                    </div>
+                    <div class="hotel-chip">🏨 東急 STAY 函館朝市 燈之湯</div>
+                </div>
+                <h2 class="day-title">釣活烏賊・五稜郭雪景與湯之川泡湯猴</h2>
+            </div>
+            <div class="timeline">
+                
+            <div class="timeline-item" data-tags="出發,提醒">
+                <div class="time-col">
+                    <span class="time-pill">07:00</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0284c7;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">飯店晨間準備</h3>
+                        <div class="badge-group"><span class="badge" style="background:#f1f5f9;color:#334155;" data-tag="出發">出發</span><span class="badge" style="background:#fee2e2;color:#b91c1c;" data-tag="提醒">提醒</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>約 08:15 出發（下午泡足湯記得帶小毛巾）</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="美食,親子">
+                <div class="time-col">
+                    <span class="time-pill">08:20</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0284c7;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">函館朝市</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ffedd5;color:#c2410c;" data-tag="美食">美食</span><span class="badge" style="background:#fce7f3;color:#be185d;" data-tag="親子">親子</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>步行約 1–2 分鐘。帶小朋友在駅二市場體驗現釣活烏賊、吃海鮮丼與烤干貝</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="景點,交通">
+                <div class="time-col">
+                    <span class="time-pill">10:15</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0284c7;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">五稜郭塔 ＆ 五稜郭公園雪景</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ccfbf1;color:#0f766e;" data-tag="景點">景點</span><span class="badge" style="background:#e0f2fe;color:#0369a1;" data-tag="交通">交通</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>搭乘計程車前往（車程約 15 分鐘，車資約 ¥1,800–¥2,200），登塔俯瞰白色星形要塞</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="美食">
+                <div class="time-col">
+                    <span class="time-pill">12:00</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0284c7;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">五稜郭周邊午餐</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ffedd5;color:#c2410c;" data-tag="美食">美食</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>1.「函館麵廚房 味彩（本店）」清爽鹽味拉麵｜2.「幸運小丑漢堡 五稜郭公園前店」</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="美食,採買">
+                <div class="time-col">
+                    <span class="time-pill">13:30</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0284c7;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">六花亭 五稜郭店</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ffedd5;color:#c2410c;" data-tag="美食">美食</span><span class="badge" style="background:#fef3c7;color:#b45309;" data-tag="採買">採買</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>步行約 3–5 分鐘，品嚐甜點並選購北海道經典伴手禮</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="景點,親子">
+                <div class="time-col">
+                    <span class="time-pill">14:30</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0284c7;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">函館市熱帶植物園</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ccfbf1;color:#0f766e;" data-tag="景點">景點</span><span class="badge" style="background:#fce7f3;color:#be185d;" data-tag="親子">親子</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>交通：</strong>搭乘計程車（車程約 10–12 分鐘，車資約 ¥1,500）</li><li><strong>亮點與門票：</strong>觀賞冬季限定的日本獼猴泡溫泉！門票成人 ¥300、中小學生 ¥100</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="景點,提醒">
+                <div class="time-col">
+                    <span class="time-pill">15:30</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0284c7;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">湯倉神社</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ccfbf1;color:#0f766e;" data-tag="景點">景點</span><span class="badge" style="background:#fee2e2;color:#b91c1c;" data-tag="提醒">提醒</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>交通：</strong>步行約 7–8 分鐘（務必於 17:00 社務所關閉前抵達）</li><li><strong>特色：</strong>體驗釣「烏賊神籤（いかみくじ）」、求湯之川限定兔子御守</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="景點">
+                <div class="time-col">
+                    <span class="time-pill">16:00</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0284c7;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">湯之川溫泉足湯</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ccfbf1;color:#0f766e;" data-tag="景點">景點</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>步行約 4–5 分鐘，使用自備小毛巾體驗免費暖心足湯</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="美食,交通">
+                <div class="time-col">
+                    <span class="time-pill">17:00</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0284c7;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">返回 JR 函館站前晚餐</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ffedd5;color:#c2410c;" data-tag="美食">美食</span><span class="badge" style="background:#e0f2fe;color:#0369a1;" data-tag="交通">交通</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>交通：</strong>搭乘計程車（車程約 15–18 分鐘，車資約 ¥2,000–¥2,300）</li><li><strong>美食選擇：</strong>1. KING BEAR 函館站前店（湯咖哩）｜2. 函館拉麵 鳳蘭｜3. 成吉思汗烤肉 羊羊亭</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="住宿">
+                <div class="time-col">
+                    <span class="time-pill">19:00</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0284c7;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">返回東急 STAY 函館朝市 燈之湯</h3>
+                        <div class="badge-group"><span class="badge" style="background:#e0e7ff;color:#4338ca;" data-tag="住宿">住宿</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>步行約 4–5 分鐘返回飯店</li>
+                    </ul>
+                </div>
+            </div>
+        
+            </div>
+        </section>
+    
+        <section id="day-8" class="day-section">
+            <div class="day-banner" style="border-left: 6px solid #0d9488;">
+                <div class="banner-top">
+                    <div>
+                        <span class="day-label" style="background:#0d9488;">Day 8 · 2/6 (六)</span>
+                        <span class="region-label">大沼公園・函館</span>
+                    </div>
+                    <div class="hotel-chip">🏨 東急 STAY 函館朝市 燈之湯</div>
+                </div>
+                <h2 class="day-title">結冰湖面雪上樂園・摩周丸探險</h2>
+            </div>
+            <div class="timeline">
+                
+            <div class="timeline-item" data-tags="出發">
+                <div class="time-col">
+                    <span class="time-pill">07:00</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0d9488;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">飯店晨間準備</h3>
+                        <div class="badge-group"><span class="badge" style="background:#f1f5f9;color:#334155;" data-tag="出發">出發</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>約 08:00 出發，穿上防水防滑雪靴與手套</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="交通">
+                <div class="time-col">
+                    <span class="time-pill">09:15</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0d9488;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">JR 大沼公園站</h3>
+                        <div class="badge-group"><span class="badge" style="background:#e0f2fe;color:#0369a1;" data-tag="交通">交通</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>搭乘 JR 特急北斗號（車程約 28 分鐘），若搭普通列車約 45–50 分鐘</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="景點,親子">
+                <div class="time-col">
+                    <span class="time-pill">09:20</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0d9488;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">大沼國定公園雪上活動</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ccfbf1;color:#0f766e;" data-tag="景點">景點</span><span class="badge" style="background:#fce7f3;color:#be185d;" data-tag="親子">親子</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>交通：</strong>出站步行約 3 分鐘即達</li><li><strong>結冰湖面體驗：</strong>2 月初湖面完全結冰，可帶 10 歲與 6 歲小朋友玩雪上香蕉船（約 ¥1,000–¥1,500／人）、大人載小孩騎雪上摩托車（雙人約 ¥2,000–¥3,000）、滑雪盆，或體驗冰上釣西太公魚（租釣具約 ¥1,200–¥1,500／人，釣起後可現炸成天婦羅享用）</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="美食">
+                <div class="time-col">
+                    <span class="time-pill">12:20</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0d9488;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">大沼公園午餐 ＋ 買「沼之家」團子</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ffedd5;color:#c2410c;" data-tag="美食">美食</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>暖胃午餐：</strong>車站正對面「餐廳 梓（レストラン梓）」或「Table de Rivage」吹暖氣吃成吉思汗烤肉定食、海鮮咖哩、漢堡排</li><li><strong>必買名產：</strong>離站前到車站旁「沼之家（沼の家）」買現做醬油紅豆雙拼「大沼團子」（小盒約 ¥450）帶上火車當點心</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="交通">
+                <div class="time-col">
+                    <span class="time-pill">13:45</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0d9488;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">JR 大沼公園站搭車返回</h3>
+                        <div class="badge-group"><span class="badge" style="background:#e0f2fe;color:#0369a1;" data-tag="交通">交通</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>步行約 3 分鐘進站準備搭車</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="交通">
+                <div class="time-col">
+                    <span class="time-pill">14:30</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0d9488;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">抵達 JR 函館站</h3>
+                        <div class="badge-group"><span class="badge" style="background:#e0f2fe;color:#0369a1;" data-tag="交通">交通</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>搭乘 JR 特急北斗號（約 28 分鐘）或普通列車（約 45–50 分鐘）返回函館</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="景點,親子">
+                <div class="time-col">
+                    <span class="time-pill">14:40</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0d9488;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">青函聯絡船摩周丸</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ccfbf1;color:#0f766e;" data-tag="景點">景點</span><span class="badge" style="background:#fce7f3;color:#be185d;" data-tag="親子">親子</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>交通：</strong>步行約 3 分鐘</li><li><strong>參觀資訊：</strong>冬季營業 09:00–17:00（最後入館 16:00），門票成人 ¥500、兒童 ¥250</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="住宿">
+                <div class="time-col">
+                    <span class="time-pill">15:40</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0d9488;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">返回飯店稍作休息</h3>
+                        <div class="badge-group"><span class="badge" style="background:#e0e7ff;color:#4338ca;" data-tag="住宿">住宿</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>步行約 5 分鐘回飯店放戰利品與休息</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="美食">
+                <div class="time-col">
+                    <span class="time-pill">17:10</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0d9488;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">SOUPCURRY BEGIRAMA 湯咖哩</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ffedd5;color:#c2410c;" data-tag="美食">美食</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>沿著大通往東步行約 10 分鐘，抵達松風町 A-GATE HOTEL 1 樓（17:30 開門，設有舒適沙發座位）</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="採買">
+                <div class="time-col">
+                    <span class="time-pill">18:40</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0d9488;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">MaxValu 若松店 ＆ 站前商場</h3>
+                        <div class="badge-group"><span class="badge" style="background:#fef3c7;color:#b45309;" data-tag="採買">採買</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>步行約 4–5 分鐘做最後超市與商場補貨</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="住宿">
+                <div class="time-col">
+                    <span class="time-pill">19:30</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#0d9488;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">返回東急 STAY 函館朝市 燈之湯</h3>
+                        <div class="badge-group"><span class="badge" style="background:#e0e7ff;color:#4338ca;" data-tag="住宿">住宿</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>步行約 11–15 分鐘回飯店打包行李</li>
+                    </ul>
+                </div>
+            </div>
+        
+            </div>
+        </section>
+    
+        <section id="day-9" class="day-section">
+            <div class="day-banner" style="border-left: 6px solid #e11d48;">
+                <div class="banner-top">
+                    <div>
+                        <span class="day-label" style="background:#e11d48;">Day 9 · 2/7 (日)</span>
+                        <span class="region-label">函館 → 返家</span>
+                    </div>
+                    <div class="hotel-chip">🏨 溫暖的家</div>
+                </div>
+                <h2 class="day-title">悠閒朝市早午餐・機場最後採買與平安返台</h2>
+            </div>
+            <div class="timeline">
+                
+            <div class="timeline-item" data-tags="住宿">
+                <div class="time-col">
+                    <span class="time-pill">07:00</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#e11d48;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">悠閒晨間時光（11:00 退房）</h3>
+                        <div class="badge-group"><span class="badge" style="background:#e0e7ff;color:#4338ca;" data-tag="住宿">住宿</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>不趕時間睡飽整理行李，11:00 退房後先將行李寄放櫃檯</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="美食,親子,採買">
+                <div class="time-col">
+                    <span class="time-pill">11:00</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#e11d48;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">函館朝市 ＆ 室內兒童遊戲場</h3>
+                        <div class="badge-group"><span class="badge" style="background:#ffedd5;color:#c2410c;" data-tag="美食">美食</span><span class="badge" style="background:#fce7f3;color:#be185d;" data-tag="親子">親子</span><span class="badge" style="background:#fef3c7;color:#b45309;" data-tag="採買">採買</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>交通：</strong>步行約 1–2 分鐘</li><li><strong>行程安排：</strong>享用海鮮丼與烤干貝，接著帶孩子到 Kiralis 函館 4F「はこだてキッズプラザ」室內兒童遊戲場放電，並逛 Hakovy 與車站內的北海道四季彩館補買伴手禮</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="交通,提醒">
+                <div class="time-col">
+                    <span class="time-pill">14:00</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#e11d48;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">返回飯店領取行李</h3>
+                        <div class="badge-group"><span class="badge" style="background:#e0f2fe;color:#0369a1;" data-tag="交通">交通</span><span class="badge" style="background:#fee2e2;color:#b91c1c;" data-tag="提醒">提醒</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>步行約 1–2 分鐘回飯店休息整理，<strong>最晚 15:30 前務必出發前往機場</strong></li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="交通,採買">
+                <div class="time-col">
+                    <span class="time-pill">15:30</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#e11d48;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">函館機場報到 ＆ 國內線航廈採買</h3>
+                        <div class="badge-group"><span class="badge" style="background:#e0f2fe;color:#0369a1;" data-tag="交通">交通</span><span class="badge" style="background:#fef3c7;color:#b45309;" data-tag="採買">採買</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li><strong>交通：</strong>搭乘計程車前往機場（車程約 20 分鐘）</li><li><strong>採買攻略：</strong>先於 16:00 完成星宇航空櫃檯託運報到後，走連通道去旁邊的<strong>國內線航廈 2 樓逛伴手禮專賣店</strong>（商店種類比國際線多很多），約 17:00–17:10 再返回國際線航廈過安檢與免稅店最後補貨</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="timeline-item" data-tags="返家">
+                <div class="time-col">
+                    <span class="time-pill">21:40</span>
+                </div>
+                <div class="marker-col">
+                    <span class="dot" style="border-color:#e11d48;"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="item-title">抵達臺灣桃園國際機場</h3>
+                        <div class="badge-group"><span class="badge" style="background:#dcfce7;color:#15803d;" data-tag="返家">返家</span></div>
+                    </div>
+                    <ul class="detail-list">
+                        <li>平安抵達台灣，前往第二航廈地下室 P4 停車場取車返家！</li>
+                    </ul>
+                </div>
+            </div>
+        
+            </div>
+        </section>
+    
+</main>
+
+<footer class="footer">
+  祝全家旅途平安順心・雪國回憶滿滿 ❄️
+</footer>
+
+<script>
+  let currentDay = 'all';
+  let currentTag = 'ALL';
+
+  function selectDay(dayId, btn) {
+    currentDay = dayId;
+    document.querySelectorAll('.day-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('.day-section').forEach(sec => {
+      if (dayId === 'all' || sec.id === dayId) {
+        sec.classList.remove('hidden-day');
+      } else {
+        sec.classList.add('hidden-day');
+      }
+    });
+
+    window.scrollTo({ top: document.querySelector('.sticky-controls').offsetTop, behavior: 'smooth' });
+  }
+
+  function filterTag(tag, btn) {
+    currentTag = tag;
+    document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('.timeline-item').forEach(item => {
+      if (tag === 'ALL') {
+        item.classList.remove('filtered-out');
+      } else {
+        const tags = (item.getAttribute('data-tags') || '').split(',');
+        if (tags.includes(tag)) {
+          item.classList.remove('filtered-out');
+        } else {
+          item.classList.add('filtered-out');
+        }
+      }
+    });
+  }
+</script>
+</body>
+</html>
